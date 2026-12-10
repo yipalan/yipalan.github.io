@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Wrap-Up | Team Amazing 阿美勝龍舟隊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0b111e;
+            --bg-dark: #121b2d;
+            --bg-card: #18233a;
+            --bg-card-hover: #1e2d4a;
+            --primary-gold: #f59e0b;
+            --primary-gold-hover: #fbbf24;
+            --cyan: #38bdf8;
+            --cyan-hover: #0ea5e9;
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+            --border-amber: rgba(245, 158, 11, 0.4);
+            --border-cyan: rgba(56, 189, 248, 0.4);
+            --border-light: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: rgba(11, 17, 30, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo .cn {
+            font-size: 0.85rem;
+            color: var(--primary-gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-btn-back {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 999px;
+            color: var(--text-light);
+        }
+
+        .nav-btn-back:hover {
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+            border-color: var(--primary-gold);
+        }
+
+        /* Hero / Subheader */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .breadcrumbs {
+            font-size: 0.85rem;
+            color: var(--cyan);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumbs a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--primary-gold);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 span {
+            color: var(--primary-gold);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Sequential Timeline / Grid Layout */
+        .sequence-container {
+            max-width: 860px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .sequence-intro-bar {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px dashed var(--border-amber);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .slide-wrapper {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .slide-wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        /* Slide Header Meta */
+        .slide-meta {
+            background-color: rgba(18, 27, 45, 0.85);
+            border-bottom: 1px solid var(--border-light);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--bg-deep);
+            background-color: var(--primary-gold);
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .slide-badge.cyan-badge {
+            background-color: var(--cyan);
+        }
+
+        .slide-caption {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .slide-img-container {
+            width: 100%;
+            position: relative;
+            cursor: zoom-in;
+            background-color: #0d1527;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+        .slide-zoom-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 27, 45, 0.4);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.25s ease;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .slide-img-container:hover .slide-zoom-overlay {
+            opacity: 1;
+        }
+
+        .zoom-icon {
+            background: rgba(0, 0, 0, 0.75);
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Slide Action Bar */
+        .slide-footer {
+            background-color: var(--bg-dark);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .slide-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .slide-desc span {
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .view-full-btn {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .view-full-btn:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--cyan);
+        }
+
+        /* Quick Jumper / Floating Nav */
+        .slide-quick-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 40px;
+            padding: 0 16px;
+        }
+
+        .nav-dot {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Sticky Footer Summary & Bottom Bar */
+        .footer-banner {
+            background: linear-gradient(135deg, #121b2d 0%, #0d1527 100%);
+            border-top: 1px solid var(--border-amber);
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-banner h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+            margin-bottom: 12px;
+        }
+
+        .footer-banner p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 24px auto;
+        }
+
+        .footer-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .footer-btn-primary {
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .footer-btn-primary:hover {
+            background: var(--primary-gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .footer-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .footer-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: rgba(148, 163, 184, 0.6);
+            letter-spacing: 0.5px;
+        }
+
+        /* Lightbox Overlay */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(7, 10, 18, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--border-light);
+        }
+
+        .lightbox-caption {
+            color: var(--text-light);
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(18, 27, 45, 0.8);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-light);
+            color: var(--text-light);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(18, 27, 45, 0.7);
+            border: 1px solid var(--border-light);
+            color: var(--text-light);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+            border-color: var(--primary-gold);
+        }
+
+        .lightbox-prev { left: -60px; }
+        .lightbox-next { right: -60px; }
+
+        @media (max-width: 1024px) {
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+            .lightbox-close { top: -45px; right: 10px; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 0; }
+            .hero h1 { font-size: 1.9rem; }
+            .hero p { font-size: 0.95rem; }
+            .sequence-container { padding: 0 12px; }
+            .slide-wrapper { border-radius: 16px; margin-bottom: 25px; }
+            .slide-meta { padding: 10px 14px; }
+            .slide-footer { padding: 12px 14px; }
+            .slide-desc { font-size: 0.8rem; }
+            .footer-banner { padding: 35px 16px; }
+            .footer-banner h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-logo">
+                <span class="cn">阿美勝龍舟隊</span>
+                TEAM AMAZING
+            </span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn nav-btn-back">
+                ← Back to Main Page
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header / Title -->
+    <header class="hero">
+        <div class="breadcrumbs">
+            <a href="index.html">Home</a> / <span>2026 Wrap-Up</span>
+        </div>
+        <h1>2026 Wrap-Up <span>年度感恩回顧</span></h1>
+        <p>One Crew · One Faith — Celebrating Our 2026 Milestones & Counting Our Blessings</p>
+    </header>
+
+    <!-- Quick Navigation Jump Points -->
+    <div class="slide-quick-nav">
+        <a href="#slide-1" class="nav-dot">01 Cover</a>
+        <a href="#slide-2" class="nav-dot">02 Mission</a>
+        <a href="#slide-3" class="nav-dot">03 Core Pillars</a>
+        <a href="#slide-4" class="nav-dot">04 Faith & Life</a>
+        <a href="#slide-5" class="nav-dot">05 Fellowship</a>
+        <a href="#slide-6" class="nav-dot">06 Local Races</a>
+        <a href="#slide-7" class="nav-dot">07 International</a>
+        <a href="#slide-8" class="nav-dot">08 Outreach</a>
+        <a href="#slide-9" class="nav-dot">09 Blessings</a>
+        <a href="#slide-10" class="nav-dot">10 Onward 2027</a>
+    </div>
+
+    <!-- Timeline Wrapper -->
+    <main class="sequence-container">
+        <div class="sequence-intro-bar">
+            <span>✨</span> 10 Slides in Chronological Sequence · Scroll or Click Any Image to Expand
+        </div>
+
+        <!-- SLIDE 1 -->
+        <article class="slide-wrapper" id="slide-1">
+            <div class="slide-meta">
+                <span class="slide-badge">SLIDE 01 · COVER</span>
+                <span class="slide-caption">One Crew · One Faith · 2026 Wrap-Up</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(0)">
+                <img src="Slide1.PNG" class="slide-img" alt="Slide 01 - Team Amazing 2026 Wrap-Up Cover">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>01 / 10</span> 阿美勝龍舟隊 TEAM AMAZING · 2026年度回顧封面</div>
+                <button class="view-full-btn" onclick="openLightbox(0)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="slide-wrapper" id="slide-2">
+            <div class="slide-meta">
+                <span class="slide-badge">SLIDE 02 · MISSION</span>
+                <span class="slide-caption">Our Mission · 使命</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(1)">
+                <img src="Slide2.PNG" class="slide-img" alt="Slide 02 - Our Mission">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>02 / 10</span> 促進隊員團結合作，並在社區中彰顯基督的愛</div>
+                <button class="view-full-btn" onclick="openLightbox(1)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="slide-wrapper" id="slide-3">
+            <div class="slide-meta">
+                <span class="slide-badge">SLIDE 03 · PILLARS</span>
+                <span class="slide-caption">Four Core Pillars of Growth · 四大核心</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(2)">
+                <img src="Slide3.PNG" class="slide-img" alt="Slide 03 - Four Core Pillars of Growth">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>03 / 10</span> 信仰 · 團契 · 堅持 · 對外聯繫四大核心柱石</div>
+                <button class="view-full-btn" onclick="openLightbox(2)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="slide-wrapper" id="slide-4">
+            <div class="slide-meta">
+                <span class="slide-badge cyan-badge">SLIDE 04 · FAITH</span>
+                <span class="slide-caption">01 · Integrating the Gospel Into Life</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(3)">
+                <img src="Slide4.PNG" class="slide-img" alt="Slide 04 - Sunday Training Sharing & One Circle Worship">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>04 / 10</span> 主日早晨訓練分享與同心圓「Crown of Crowns」敬拜音樂會</div>
+                <button class="view-full-btn" onclick="openLightbox(3)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 5 -->
+        <article class="slide-wrapper" id="slide-5">
+            <div class="slide-meta">
+                <span class="slide-badge cyan-badge">SLIDE 05 · FELLOWSHIP</span>
+                <span class="slide-caption">02 · Deepening Bonds & Mutual Care</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(4)">
+                <img src="Slide5.PNG" class="slide-img" alt="Slide 05 - 3 Groups Merged Into 1 & Sisters Outward Bound Camp">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>05 / 10</span> 三小組合併與姊妹小組野外歷奇營，建立深厚同行關係</div>
+                <button class="view-full-btn" onclick="openLightbox(4)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 6 -->
+        <article class="slide-wrapper" id="slide-6">
+            <div class="slide-meta">
+                <span class="slide-badge cyan-badge">SLIDE 06 · LOCAL RACES</span>
+                <span class="slide-caption">03 · Perseverance Across Waters (Q1–Q3)</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(5)">
+                <img src="Slide6.PNG" class="slide-img" alt="Slide 06 - 2026 Christian Cup & Local Events">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>06 / 10</span> 2026教會盃與完成6個本地賽事，奮勇向前</div>
+                <button class="view-full-btn" onclick="openLightbox(5)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 7 -->
+        <article class="slide-wrapper" id="slide-7">
+            <div class="slide-meta">
+                <span class="slide-badge cyan-badge">SLIDE 07 · INTERNATIONAL</span>
+                <span class="slide-caption">03 · Perseverance Across Waters (Q4)</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(6)">
+                <img src="Slide7.PNG" class="slide-img" alt="Slide 07 - Macau Race & Thailand Race">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>07 / 10</span> 澳門與泰國國際賽事，身心強健與團隊凝聚</div>
+                <button class="view-full-btn" onclick="openLightbox(6)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 8 -->
+        <article class="slide-wrapper" id="slide-8">
+            <div class="slide-meta">
+                <span class="slide-badge cyan-badge">SLIDE 08 · OUTREACH</span>
+                <span class="slide-caption">04 · Connecting Communities</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(7)">
+                <img src="Slide8.PNG" class="slide-img" alt="Slide 08 - Community Outreach & Shared Water Practices">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>08 / 10</span> 社區關懷、友隊聯合訓練與官方社交平台建立</div>
+                <button class="view-full-btn" onclick="openLightbox(7)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 9 -->
+        <article class="slide-wrapper" id="slide-9">
+            <div class="slide-meta">
+                <span class="slide-badge">SLIDE 09 · BLESSINGS</span>
+                <span class="slide-caption">Counting Our Blessings · 數算主恩</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(8)">
+                <img src="Slide9.PNG" class="slide-img" alt="Slide 09 - One Crew · One Faith & New Uniform">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>09 / 10</span> 忘記背後，努力面前，向著標竿直跑 · 全新隊衣設計</div>
+                <button class="view-full-btn" onclick="openLightbox(8)">Expand</button>
+            </div>
+        </article>
+
+        <!-- SLIDE 10 -->
+        <article class="slide-wrapper" id="slide-10">
+            <div class="slide-meta">
+                <span class="slide-badge">SLIDE 10 · FUTURE</span>
+                <span class="slide-caption">Onward to 2027 · 展望未來</span>
+            </div>
+            <div class="slide-img-container" onclick="openLightbox(9)">
+                <img src="Slide10.PNG" class="slide-img" alt="Slide 10 - Onward to 2027">
+                <div class="slide-zoom-overlay">
+                    <span class="zoom-icon">🔍 View Full Slide</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="slide-desc"><span>10 / 10</span> 展望2027年，同心迎接每一個新挑戰</div>
+                <button class="view-full-btn" onclick="openLightbox(9)">Expand</button>
+            </div>
+        </article>
+    </main>
+
+    <!-- Bottom Footer / CTA -->
+    <footer class="footer-banner">
+        <h2>ONE CREW · ONE FAITH</h2>
+        <p>Thank you to all teammates, coaches, supporters, and friends for walking with Team Amazing in 2026. Let's embrace 2027 together under His grace!</p>
+        <div class="footer-cta-group">
+            <a href="index.html" class="footer-btn footer-btn-primary">
+                🏠 Return to Main Website
+            </a>
+            <button class="footer-btn footer-btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                ⬆ Back to Top
+            </button>
+        </div>
+        <p class="copyright">© 2026-2027 阿美勝龍舟隊 Team Amazing. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
+            <div class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)">‹</div>
+            <img class="lightbox-img" id="lightbox-img" src="" alt="Full Slide View">
+            <div class="lightbox-caption" id="lightbox-caption">Slide Caption</div>
+            <div class="lightbox-nav lightbox-next" onclick="changeSlide(1)">›</div>
+        </div>
+    </div>
+
+    <!-- Script for interactive experience -->
+    <script>
+        const slides = [
+            { src: "Slide1.PNG", caption: "01/10 · Cover: ONE CREW · ONE FAITH · 2026 WRAP-UP" },
+            { src: "Slide2.PNG", caption: "02/10 · Mission: To Promote Unity and Manifest Christ's Love" },
+            { src: "Slide3.PNG", caption: "03/10 · Four Core Pillars: Faith, Fellowship, Perseverance, Outreach" },
+            { src: "Slide4.PNG", caption: "04/10 · Faith: Sunday Training Sharing & One Circle Worship" },
+            { src: "Slide5.PNG", caption: "05/10 · Fellowship: 3 Groups Merged & Sisters' Outward Bound Camp" },
+            { src: "Slide6.PNG", caption: "06/10 · Perseverance: 2026 Christian Cup & Local Events" },
+            { src: "Slide7.PNG", caption: "07/10 · Perseverance: Macau Race & Thailand International Race" },
+            { src: "Slide8.PNG", caption: "08/10 · Outreach: Connecting Communities & Shared Practices" },
+            { src: "Slide9.PNG", caption: "09/10 · Blessings: One Crew · One Faith & New Uniform Design" },
+            { src: "Slide10.PNG", caption: "10/10 · Onward to 2027: Leaning on God's Strength Ahead" }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function openLightbox(index) {
+            currentSlideIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            img.src = slides[index].src;
+            caption.innerText = slides[index].caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            img.src = slides[currentSlideIndex].src;
+            caption.innerText = slides[currentSlideIndex].caption;
+        }
+
+        // Keyboard support for Lightbox
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // Intersection Observer to highlight current active slide in quick-nav
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -60% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-dot').forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide-wrapper').forEach(wrapper => {
+            observer.observe(wrapper);
+        });
+    </script>
+</body>
+</html>
