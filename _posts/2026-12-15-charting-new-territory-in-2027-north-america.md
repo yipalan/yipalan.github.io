@@ -3,7 +3,12 @@ layout: post
 title: Charting New Territory in 2027 - North America
 date: 2026-12-15T11:25:00
 lang: en
+permalink: /2027NA/
 ---
+<div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+<a href="/" class="back-home-btn">← Back to Home</a>
+</div>
+
 
 ![](/images/Designer%20(3).png)
 
@@ -14,3 +19,8 @@ In 2026, my scope broadened to the Rest of the World (ROW) market. Expanding int
 Now, looking ahead to 2027, my next chapter centers on the North America market, starting with the US market presents a distinct set of dynamics. It is highly competitive and mature, with well-established workflows, demanding customer expectations, and shifting trade and routing pressures across ports and inland corridors. Succeeding there will take more than repeating playbooks from other regions.
 
 In 2027, I want to spend time listening and benchmarking how US shippers, carriers, and terminal stakeholders evaluate transit reliability, visibility, and operational efficiency. Equally important is demonstrating practical value, showing clearly how maritime data analytics and smart container capabilities solve real day-to-day bottlenecks rather than adding complexity. Above all, it means building long-term partnerships on the ground and earning trust consistently over time. Entering a new market always comes with learning curves, stiff competition, and shifting conditions. Still, that stretch is what keeps the work engaging, and I look forward to meeting new contacts across North America in the year ahead.
+
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 40px 0;">
+<div style="display: flex; justify-content: flex-end; margin-bottom: 40px;">
+    <a href="/" class="back-home-btn">← Back to Home</a>
+</div>
