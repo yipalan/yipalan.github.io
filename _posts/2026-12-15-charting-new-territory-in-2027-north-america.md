@@ -12,6 +12,8 @@ permalink: /2027NA/
 
 ![](/images/Designer%20(3).png)
 
+# Charting New Territory in 2027 - North America
+
 My 2025 was focused on China, and 2026 expanded to the Rest of the World. In 2027, my primary focus shifts to the North America. Over the past two years, working across maritime digitalization and supply chain technology has been a journey of continuous learning, adaptation, and stepping outside my comfort zone. In 2025, my focus was on the China market, one of the world's most dynamic and competitive commercial environments. It was a year of building relationships, understanding customer priorities, and advancing digital initiatives in shipping and logistics. That experience reinforced a simple truth that effective business development is about understanding people, earning trust, and delivering measurable value.
 
 In 2026, my scope broadened to the Rest of the World (ROW) market. Expanding into new regions meant navigating different regulatory environments, cultural norms, and operational expectations. It brought added complexity and a few surprises along the way, while sharpening how we position data and connectivity across diverse trade lanes.
