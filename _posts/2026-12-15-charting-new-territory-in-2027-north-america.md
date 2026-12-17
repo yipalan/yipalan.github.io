@@ -50,7 +50,7 @@ permalink: /2027NA/
 </div>
 
 
-![](/images/Designer%20(3).png)
+![](/images/2027NA.jpg)
 
 # Charting New Territory in 2027 - North America
 
